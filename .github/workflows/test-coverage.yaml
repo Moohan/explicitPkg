@@ -8,6 +8,13 @@ on:
 
 name: test-coverage
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test-coverage:
     runs-on: ubuntu-latest
@@ -18,6 +25,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
+        with:
+          persist-credentials: false
       - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
         with:
           use-public-rspm: true
@@ -27,19 +36,17 @@ jobs:
           extra-packages: any::covr
           needs: coverage
 
-      - name: Test coverage on pull requests
-        if: github.event_name == 'pull_request'
-        run: covr::package_coverage(quiet = FALSE)
-        shell: Rscript {0}
-
-      - name: Report test coverage
-        if: github.event_name != 'pull_request'
+      - name: Measure coverage locally
         run: |
-          covr::codecov(
+          coverage <- covr::package_coverage(
             quiet = FALSE,
             clean = FALSE,
             install_path = file.path(Sys.getenv("RUNNER_TEMP"), "package")
           )
+          print(coverage)
+          cat(sprintf("R package coverage: %.1f%%\n",
+                      covr::percent_coverage(coverage)),
+              file = Sys.getenv("GITHUB_STEP_SUMMARY"), append = TRUE)
         shell: Rscript {0}
 
       - name: Show testthat output
