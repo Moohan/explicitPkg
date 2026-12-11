@@ -2,7 +2,7 @@ Package: explicitPkg
 Title: What the Package Does (One Line, Title Case)
 Version: 0.0.0.9000
 Authors@R: c(
-    person("James", "McMahon", , "jamesmcmahon0@gmail.com", role = c("aut", "cre"),
+    person("James", "Hayes", , "jamesmcmahon0@gmail.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-5380-2029"))
   )
 Description: What the package does (one paragraph).
@@ -17,11 +17,9 @@ Suggests:
 Config/testthat/edition: 3
 Imports: 
     dplyr,
-    funspotr (>= 0.0.2),
+    funspotr (>= 0.0.5),
     magrittr,
     purrr,
     readr,
     rlang,
     stringr
-Remotes: 
-    brshallo/funspotr
