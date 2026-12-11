@@ -1,27 +1,22 @@
-
 # explicitPkg
 
-<!-- badges: start -->
-[![R-CMD-check](https://github.com/Moohan/explicitPkg/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Moohan/explicitPkg/actions/workflows/R-CMD-check.yaml)
-<!-- badges: end -->
+An experimental R package for making package dependencies visible in scripts. `make_explicit()` looks for function calls it recognises and rewrites them with a package qualifier, such as `package::function()`.
 
-The goal of explicitPkg is to ...
+## Current status
 
-## Installation
+The package is a prototype. It relies on `funspotr` to identify functions and is not a general-purpose R parser. Review the diff before using the rewritten script, especially when more than one package defines the same name.
 
-You can install the development version of explicitPkg from [GitHub](https://github.com/) with:
+## Usage
 
-``` r
-# install.packages("devtools")
-devtools::install_github("Moohan/explicitPkg")
+Use a separate output file when trying it on a script:
+
+```r
+explicitPkg::make_explicit(
+  input_path = "analysis.R",
+  output_path = "analysis-explicit.R"
+)
 ```
 
-## Example
+If `output_path` is omitted, the input file is overwritten. The function returns the destination path.
 
-This is a basic example which shows you how to solve a common problem:
-
-``` r
-library(explicitPkg)
-## basic example code
-```
-
+See the [MIT licence](LICENSE.md).
