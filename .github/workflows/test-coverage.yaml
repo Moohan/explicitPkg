@@ -12,6 +12,8 @@ jobs:
   test-coverage:
     runs-on: ubuntu-latest
     env:
+      # Hosted checks resolve DESCRIPTION against public mirrors rather than the local renv setup.
+      RENV_CONFIG_AUTOLOADER_ENABLED: 'false'
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
