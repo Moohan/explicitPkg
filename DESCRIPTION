@@ -24,4 +24,4 @@ Imports:
     rlang,
     stringr
 Remotes: 
-    brshallo/funspotr
+    brshallo/funspotr@338e373cc5ae55384e2f8d540593b9cc549cffea
